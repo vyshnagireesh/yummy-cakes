@@ -1,0 +1,240 @@
+/* --- Global Reset & Typography --- */
+:root {
+    --primary-color: #000;
+    --secondary-color: #fff;
+    --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--primary-color);
+    background-color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+/* --- Navigation Bar (Responsiveness) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background-color: var(--secondary-color);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-color);
+    margin-left: 20px;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+}
+
+.menu-toggle {
+    display: none; /* Hide button on desktop */
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+/* --- Section Styling --- */
+.four-section {
+    min-height: 100vh;
+    padding: 100px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden; /* Important for animation */
+}
+
+/* Hero Section */
+.hero-section {
+    background: url('hero-bg.jpg') center/cover no-repeat;
+    color: var(--secondary-color);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.hero-section h2 {
+    font-size: 4em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 10px 30px;
+    text-decoration: none;
+    text-transform: uppercase;
+    margin-top: 20px;
+    display: inline-block;
+    border: 1px solid var(--primary-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* New Arrivals */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 40px;
+}
+
+.product-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Email Section */
+.email-signup-container {
+    max-width: 500px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+#email-form input[type="email"] {
+    width: 70%;
+    padding: 10px;
+    border: 1px solid var(--primary-color);
+    margin-right: -4px; /* Align input and button */
+}
+
+#email-form button {
+    width: 30%;
+    padding: 10px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+.hidden-message {
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* --- Animation Setup (CSS) --- */
+/* Keyframes for a simple slide-up effect */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply animation on page load (e.g., Hero Section) */
+.animate-on-load h2, .animate-on-load p, .animate-on-load .cta-button {
+    animation: slideUp 1s ease-out forwards;
+    opacity: 0;
+}
+.animate-on-load p { animation-delay: 0.3s; }
+.animate-on-load .cta-button { animation-delay: 0.6s; }
+
+
+/* Class for scroll-triggered animation (starts hidden) */
+.hidden-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+/* Class added by JS when element is visible */
+.visible-scroll {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- Responsive Code (Media Queries) --- */
+
+/* Tablet and smaller screens */
+@media (max-width: 1024px) {
+    .hero-section h2 {
+        font-size: 3em;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    
+    /* Mobile Navigation Toggle */
+    .nav-links {
+        display: none; /* Hidden by default */
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Below the header */
+        left: 0;
+        width: 100%;
+        background-color: var(--secondary-color);
+        padding: 20px 0;
+        border-top: 1px solid #eee;
+    }
+    .nav-links.active {
+        display: flex; /* Shown when active class is added by JS */
+    }
+    .nav-links a {
+        margin: 10px 0;
+        padding: 10px 20px;
+        text-align: center;
+    }
+    .menu-toggle {
+        display: block; /* Show menu button */
+    }
+
+    .four-section {
+        padding: 80px 20px;
+    }
+    
+    .hero-section h2 {
+        font-size: 2.5em;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+    }
+
+    #email-form input[type="email"],
+    #email-form button {
+        width: 100%;
+        margin-right: 0;
+        margin-top: 10px;
+    }
+}
